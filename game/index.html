@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — a physics sandbox</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">TUMBLEYARD</span>
+    <span class="tagline">build it · break it · build it better</span>
+  </div>
+  <nav class="modes" aria-label="Modes">
+    <button type="button" data-mode="sandbox" class="active">Sandbox</button>
+    <button type="button" data-mode="bridge">Bridge the Gap</button>
+    <button type="button" data-mode="tower">Topple the Tower</button>
+    <button type="button" data-mode="target">Hit the Target</button>
+    <button type="button" data-mode="vehicle">Ramp Run</button>
+  </nav>
+  <div class="controls">
+    <button type="button" id="playBtn">❚❚ Pause</button>
+    <button type="button" id="clearBtn">Clear</button>
+    <button type="button" id="soundBtn">🔇 Sound off</button>
+  </div>
+</header>
+<div class="layout">
+  <aside id="toolbar" aria-label="Tools"></aside>
+  <main class="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="banner" class="banner" hidden></div>
+  </main>
+  <aside class="side">
+    <section id="mission" class="mission" aria-live="polite"></section>
+    <section class="sliders">
+      <label>Gravity <span id="gravityVal">1.0×</span>
+        <input type="range" id="gravity" min="0.3" max="1.6" step="0.1" value="1">
+      </label>
+      <label>Wind <span id="windVal">0</span>
+        <input type="range" id="wind" min="-1" max="1" step="0.1" value="0">
+      </label>
+    </section>
+    <section class="help">
+      <h2>How to play</h2>
+      <p>Drag with <strong>Beam</strong> to build. Beams snap to joints and snap apart under strain. Balls are heavy, wheels roll, ropes only pull.</p>
+      <p>Keys: <strong>1–8</strong> tools · <strong>Space</strong> pause · <strong>F</strong> fire the cannon · <strong>C</strong> clear.</p>
+      <p>In cannon missions, move the mouse to aim — the dotted arc shows where the ball will fly.</p>
+    </section>
+  </aside>
+</div>
+<footer class="bottombar">
+  <span id="status">Loading…</span>
+  <span id="stats"></span>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
